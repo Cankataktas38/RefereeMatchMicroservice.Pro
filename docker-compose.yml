@@ -1,0 +1,40 @@
+version: '3.9'
+services:
+  apigateway:
+    build:
+      context: ./APIGateway
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080"
+    depends_on:
+      - matchservice
+      - refereeservice
+      - authservice
+
+  matchservice:
+    build:
+      context: ./MatchService
+      dockerfile: Dockerfile
+    ports:
+      - "5001:8080"
+    depends_on:
+      - redis
+
+  refereeservice:
+    build:
+      context: ./RefereeService
+      dockerfile: Dockerfile
+    ports:
+      - "5002:8080"
+
+  authservice:
+    build:
+      context: ./AuthService
+      dockerfile: Dockerfile
+    ports:
+      - "5003:8080"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
